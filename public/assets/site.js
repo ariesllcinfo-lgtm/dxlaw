@@ -1,4 +1,4 @@
-// Shared DX Law website behavior — Notion-backed content and navigation.
+// Shared Digital Law Society website behavior — Notion-backed content and navigation.
     // ★プライマリエンドポイント（プロキシ設定済みの /api/cms）と、直接通信用のバックアップGAS URL
     const GAS_API_URL = '/api/cms';
     const PAPERS_API_URL = '/api/papers';
@@ -37,7 +37,7 @@
           title: '記録型権利における帰属点の法理',
           subtitle: '― 権利の脱物質化と確定権限の法的構造 ―',
           author: '安藤 和樹 [著]',
-          publisher: 'DX法研究会 研究叢書 第1巻',
+          publisher: 'デジタル法学会 研究叢書 第1巻',
           date: '2026年9月',
           pages: '全142,000字 / 340頁相当',
           coverStyle: 'navy',
@@ -65,7 +65,7 @@
           title: 'AI地政学と物理インフラの法経済学',
           subtitle: '― 半導体サプライチェーン・電力・フィジカルAIの制度設計 ―',
           author: '安藤 和樹 [著]',
-          publisher: 'DX法研究会 出版プロジェクト',
+          publisher: 'デジタル法学会 出版プロジェクト',
           date: '2026年10月',
           pages: '全6章構成',
           coverStyle: 'slate',
@@ -137,7 +137,7 @@
           })) {
             if (p[key] !== undefined && p[key] !== null && String(p[key]).trim() !== '') {
               const element = document.getElementById(id);
-              if (element) element.textContent = String(p[key]).replace(/<br\s*\/?>/gi, '\n');
+              if (element) element.textContent = String(p[key]).replace(/DX法研究会\s*\/\s*DX法学会|DX法研究会|DX法学会/g, 'デジタル法学会').replace(/<br\s*\/?>/gi, '\n');
             }
           }
 
@@ -175,7 +175,7 @@
           const contact = document.getElementById('contact-link');
           const email = String(p.contactEmail || '').trim();
           if (/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(email)) {
-            contact.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('DX法研究会へのお問い合わせ');
+            contact.href = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('デジタル法学会へのお問い合わせ');
             contact.hidden = false;
           } else {
             contact.hidden = true;

@@ -1,6 +1,6 @@
-# DX法研究会ウェブサイト
+# デジタル法学会ウェブサイト
 
-Cloudflare Workers Static Assets + Notion APIによる研究会ウェブサイト。
+Cloudflare Workers Static Assets + Notion APIによる学会ウェブサイト。
 
 ## ページ構成
 
