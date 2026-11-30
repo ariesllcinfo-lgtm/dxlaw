@@ -23,7 +23,7 @@ jobs:
           const js = load('public/assets/site.js');
           const worker = load('src/worker.js');
           for (const [name, page] of [['home', home], ['repository', repo], ['profile', profile]]) {
-            if (!page.includes('href="/assets/site.css"') || !page.includes('src="/assets/site.js"')) throw Error(name + ': missing shared assets');
+            if (!/href="\/assets\/site\.css(?:\?[^"#]*)?"/.test(page) || !/src="\/assets\/site\.js(?:\?[^"#]*)?"/.test(page)) throw Error(name + ': missing shared assets');
             if (!page.includes('href="/repository/#works"') || !page.includes('href="/kazuki-ando/#profile"')) throw Error(name + ': missing cross-page navigation');
           }
           if (!home.includes('href="/repository/"') || !home.includes('href="/kazuki-ando/"')) throw Error('Home links not found');
@@ -36,7 +36,7 @@ jobs:
           if (!profile.includes('id="profile-name"') || !profile.includes('id="profile-themes"')) throw Error('Researcher profile missing');
           if (profile.includes('id="works-grid"')) throw Error('Profile contains the repository shelf');
           if (!js.includes("const PAPERS_API_URL = '/api/papers'") || !js.includes("w.type !== '論文'")) throw Error('Notion papers filtering missing');
-          if (!js.includes('function paperColorFamily(work)') || !js.includes('function sortedPapers()')) throw Error('Repository sorting/color logic missing');
+          if (!js.includes('function paperResearchColor(work)') || !js.includes('function sortedPapers()')) throw Error('Repository sorting/color logic missing');
           if (!css.includes('flex:0 0 calc(100% / 6); width:calc(100% / 6);')) throw Error('Six-across responsive slots missing');
           if (!css.includes('#works-grid.bookshelf { display:flex; flex-wrap:wrap; gap:0; overflow-x:hidden;')) throw Error('Mobile shelf wrapping missing');
           for (const viewport of [320, 360, 375, 390, 414, 430, 480]) {
