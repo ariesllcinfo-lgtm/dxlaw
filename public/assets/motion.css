@@ -1,0 +1,13 @@
+/* Jurimetrics-inspired motion — retain Digital Law Society's existing palette and layout. */
+:root{--dls-motion-ease:cubic-bezier(.22,1,.36,1);--dls-motion-gold:#9a7b3e}
+@keyframes dls-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dls-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .dls-enter{animation:dls-enter .72s var(--dls-motion-ease) var(--dls-delay,0ms) backwards}
+ .nav-link::after{left:0;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--dls-motion-ease)}
+ .nav-link:hover::after,.nav-link:focus-visible::after{width:100%;transform:scaleX(1)}
+ #mobile-menu:not(.hidden){animation:dls-enter .22s var(--dls-motion-ease) backwards}
+ .shelf-book,.work-card{transition:transform .28s var(--dls-motion-ease),box-shadow .28s ease}
+ .dls-section-heading::after{content:"";display:block;width:2.2rem;height:1px;margin-top:.65rem;background:var(--dls-motion-gold);transform-origin:left;animation:dls-line .65s .12s var(--dls-motion-ease) backwards}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.dls-enter,.dls-section-heading::after,#mobile-menu:not(.hidden){animation:none!important}.nav-link::after,.shelf-book,.work-card{transition:none!important}}
